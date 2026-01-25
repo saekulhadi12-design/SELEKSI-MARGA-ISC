@@ -1,0 +1,338 @@
+
+		<!DOCTYPE html>
+		<html lang="en">
+		<head>
+			<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+			
+			<style>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #333;
+}
+
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+#counter {
+  margin-top: 15px;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.features {
+  display: flex;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  flex: 1;
+  min-width: 200px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #666;
+}</style>
+			
+			<script>
+				// INTERCEPT CONSOLE LOGS
+				const originalLog = console.log;
+				const originalWarn = console.warn;
+				const originalError = console.error;
+				const originalClear = console.clear;
+
+				function sendToParent(type, args) {
+					const message = args.map(arg => {
+						try {
+							return typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg);
+						} catch(e) {
+							return '[Circular Object]';
+						}
+					}).join(' ');
+					window.parent.postMessage({ type: 'console', level: type, payload: message }, '*');
+				}
+
+				console.log = (...args) => { originalLog(...args); sendToParent('log', args); };
+				console.warn = (...args) => { originalWarn(...args); sendToParent('warn', args); };
+				console.error = (...args) => { originalError(...args); sendToParent('error', args); };
+				console.clear = () => { originalClear(); window.parent.postMessage({ type: 'console-clear' }, '*'); };
+
+				window.onerror = function(message, source, lineno, colno, error) {
+					sendToParent('error', [message + (lineno ? ' (line ' + lineno + ')' : '')]);
+				};
+			</script>
+		</head>
+		<body>
+			<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>ISC SELEKSI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+*{ box-sizing:border-box; font-family: Arial, sans-serif;}
+body{
+  margin:0; min-height:100vh;
+    background: radial-gradient(circle at top, #0b0c1a, #1b2735);
+      color:white;
+        display:flex;
+          align-items:center;
+            justify-content:center;
+              overflow:hidden;
+                position:relative;
+                }
+
+                /* Background Matahari */
+                .sun{
+                  position:absolute;
+                    top:20px; right:20px;
+                      width:100px; height:100px;
+                        background: radial-gradient(circle,#ffdd00,#ffaa00);
+                          border-radius:50%;
+                            box-shadow:0 0 50px #ffdd00;
+                              z-index:0;
+                              }
+
+                              /* Roket */
+                              .rocket{
+                                position:absolute;
+                                  top:200px;
+                                    left:-100px;
+                                      width:60px;
+                                        height:20px;
+                                          background:red;
+                                            border-radius:10px;
+                                              z-index:0;
+                                                animation: fly 5s linear infinite;
+                                                }
+                                                .rocket::before{
+                                                  content:"";
+                                                    position:absolute;
+                                                      width:20px; height:20px;
+                                                        background:white;
+                                                          border-radius:50%;
+                                                            top:-5px; left:0;
+                                                            }
+
+                                                            /* Animasi Roket */
+                                                            @keyframes fly{
+                                                              0%{ left:-100px; transform:rotate(0deg);}
+                                                                50%{ left:calc(100% - 60px); transform:rotate(10deg);}
+                                                                  100%{ left:-100px; transform:rotate(0deg);}
+                                                                  }
+
+                                                                  .container{
+                                                                    width:90%; max-width:420px;
+                                                                      background: rgba(0,0,0,0.6);
+                                                                        padding:25px;
+                                                                          border-radius:15px;
+                                                                            box-shadow:0 0 25px rgba(0,150,255,0.3);
+                                                                              text-align:center;
+                                                                                z-index:1;
+                                                                                  position:relative;
+                                                                                  }
+
+                                                                                  h1{
+                                                                                    font-weight:900;
+                                                                                      letter-spacing:2px;
+                                                                                        font-size:28px;
+                                                                                        }
+                                                                                        .subtitle{
+                                                                                          font-size:14px;
+                                                                                            opacity:0.8;
+                                                                                              margin-bottom:20px;
+                                                                                              }
+                                                                                              input, textarea{
+                                                                                                width:100%;
+                                                                                                  padding:12px;
+                                                                                                    margin:8px 0;
+                                                                                                      border:none;
+                                                                                                        border-radius:8px;
+                                                                                                          outline:none;
+                                                                                                          }
+                                                                                                          button{
+                                                                                                            margin-top:15px;
+                                                                                                              width:100%;
+                                                                                                                padding:12px;
+                                                                                                                  border:none;
+                                                                                                                    border-radius:25px;
+                                                                                                                      background: linear-gradient(90deg,#00c6ff,#0072ff);
+                                                                                                                        color:white;
+                                                                                                                          font-size:16px;
+                                                                                                                            cursor:pointer;
+                                                                                                                            }
+                                                                                                                            button:hover{
+                                                                                                                              opacity:0.9;
+                                                                                                                              }
+
+                                                                                                                              /* Animasi Saturnus */
+                                                                                                                              #loading{
+                                                                                                                                display:none;
+                                                                                                                                  margin-top:20px;
+                                                                                                                                  }
+                                                                                                                                  .saturn{
+                                                                                                                                    width:120px; height:120px;
+                                                                                                                                      border-radius:50%;
+                                                                                                                                        background: radial-gradient(circle,#d9c27c,#bfa15a);
+                                                                                                                                          margin:0 auto;
+                                                                                                                                            position:relative;
+                                                                                                                                              animation: spin 4s linear;
+                                                                                                                                              }
+                                                                                                                                              .saturn::before{
+                                                                                                                                                content:"";
+                                                                                                                                                  position:absolute;
+                                                                                                                                                    width:180px; height:40px;
+                                                                                                                                                      border:4px solid rgba(255,255,255,0.6);
+                                                                                                                                                        border-radius:50%;
+                                                                                                                                                          top:40px; left:-30px;
+                                                                                                                                                            transform: rotate(20deg);
+                                                                                                                                                            }
+                                                                                                                                                            @keyframes spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+
+                                                                                                                                                            #success{
+                                                                                                                                                              display:none;
+                                                                                                                                                                margin-top:20px;
+                                                                                                                                                                  font-weight:bold;
+                                                                                                                                                                    color:#00ffcc;
+                                                                                                                                                                    }
+                                                                                                                                                                    </style>
+                                                                                                                                                                    </head>
+
+                                                                                                                                                                    <body>
+                                                                                                                                                                    <div class="sun"></div>
+                                                                                                                                                                    <div class="rocket"></div>
+
+                                                                                                                                                                    <div class="container">
+                                                                                                                                                                      <h1>ISC SELEKSI</h1>
+                                                                                                                                                                        <div class="subtitle">Jawab pertanyaan ini dengan jujur</div>
+
+                                                                                                                                                                          <form id="form">
+                                                                                                                                                                              <input type="text" name="nama" placeholder="Nama" required>
+                                                                                                                                                                                  <input type="text" name="tiktok" placeholder="Nama TikTok" required>
+                                                                                                                                                                                      <input type="number" name="umur" placeholder="Umur" required>
+                                                                                                                                                                                          <textarea name="alasan" placeholder="Alasan Join" required></textarea>
+                                                                                                                                                                                              <button type="submit">Submit</button>
+                                                                                                                                                                                                </form>
+
+                                                                                                                                                                                                  <div id="loading">
+                                                                                                                                                                                                      <div class="saturn"></div>
+                                                                                                                                                                                                          <p>Mengirim data...</p>
+                                                                                                                                                                                                            </div>
+
+                                                                                                                                                                                                              <div id="success">
+                                                                                                                                                                                                                  ✨ Selamat anda telah berhasil join <br>
+                                                                                                                                                                                                                      <strong>MARGA ISC</strong> 🚀
+                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                        </div>
+
+                                                                                                                                                                                                                        <script>
+                                                                                                                                                                                                                        /* ====== ISI EMAILJS DI SINI ====== */
+                                                                                                                                                                                                                        emailjs.init("ASR2iPYqdQsQk6MFh");
+
+                                                                                                                                                                                                                        document.getElementById("form").addEventListener("submit", function(e){
+                                                                                                                                                                                                                          e.preventDefault();
+
+                                                                                                                                                                                                                            document.getElementById("form").style.display="none";
+                                                                                                                                                                                                                              document.getElementById("loading").style.display="block";
+
+                                                                                                                                                                                                                                emailjs.sendForm(
+                                                                                                                                                                                                                                    "service_miqtx24",
+                                                                                                                                                                                                                                        "template_jf33ixc",
+                                                                                                                                                                                                                                            this
+                                                                                                                                                                                                                                              ).then(()=>{
+                                                                                                                                                                                                                                                  setTimeout(()=>{
+                                                                                                                                                                                                                                                        document.getElementById("loading").style.display="none";
+                                                                                                                                                                                                                                                              document.getElementById("success").style.display="block";
+                                                                                                                                                                                                                                                                  },4000);
+                                                                                                                                                                                                                                                                    },()=>{
+                                                                                                                                                                                                                                                                        alert("Gagal mengirim email");
+                                                                                                                                                                                                                                                                          });
+                                                                                                                                                                                                                                                                          });
+                                                                                                                                                                                                                                                                          </script>
+                                                                                                                                                                                                                                                                          </body>
+                                                                                                                                                                                                                                                                          </html>
+			<script>
+				try {
+					let count = 0;
+
+document.getElementById('clickBtn').addEventListener('click', function() {
+  count++;
+  document.getElementById('counter').textContent = 'Button clicked: ' + count + ' times';
+  
+  // Add a little animation
+  this.style.transform = 'scale(0.95)';
+  setTimeout(() => {
+    this.style.transform = 'translateY(-2px)';
+  }, 100);
+});
+
+console.log('Hello from ProLiveEditor!');
+console.log('Edit the code and see changes in real-time.');
+				} catch (err) {
+					console.error(err.message || err);
+				}
+			</script>
+		</body>
+		</html>
+	
